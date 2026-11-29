@@ -2,6 +2,9 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/main.yml"
   schedule:
     # 11/29 台灣時間 22:00–23:55，每 5 分鐘通知一次（UTC 14:00–15:55）
     - cron: "*/5 14-15 29 11 *"
