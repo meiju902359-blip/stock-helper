@@ -1,0 +1,41 @@
+
+name: My Stock Helper
+
+on:
+  workflow_dispatch:
+
+  # 每五分鐘自動執行一次
+  # 這是老師教材的測試排程
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  stock-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 取得 GitHub 專案程式碼
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # 設定 Python
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # 安裝所需套件
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 執行股票爬蟲
+      - name: Run stock helper
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python test1.py
