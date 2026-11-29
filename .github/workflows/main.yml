@@ -3,6 +3,7 @@ name: My Stock Helper
 on:
   workflow_dispatch:
   # 暫時用提交工作流程檔案觸發一次測試
+  # 立即再次測試 Telegram 通知
   push:
     paths:
       - ".github/workflows/main.yml"
