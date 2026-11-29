@@ -2,9 +2,13 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
-  # 每 12 小時自動執行一次（台灣時間約 08:00、20:00）
+  # 暫時透過提交工作流程檔案立即測試 Telegram
+  push:
+    paths:
+      - ".github/workflows/main.yml"
+  # 測試期間每 5 分鐘自動執行一次
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: read
