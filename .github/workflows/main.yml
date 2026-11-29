@@ -2,9 +2,9 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
-  # 每 5 分鐘自動執行一次
+  # 每 12 小時自動執行一次（台灣時間約 08:00、20:00）
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 */12 * * *"
 
 permissions:
   contents: read
