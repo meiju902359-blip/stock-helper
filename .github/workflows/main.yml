@@ -1,13 +1,11 @@
-
 name: My Stock Helper
 
 on:
   workflow_dispatch:
 
-  # 每五分鐘自動執行一次
-  # 這是老師教材的測試排程
+  # 每 15 分鐘自動執行一次（UTC 第 7、22、37、52 分）
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7,22,37,52 * * * *"
 
 permissions:
   contents: read
