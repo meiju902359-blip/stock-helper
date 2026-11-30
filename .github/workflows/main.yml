@@ -2,13 +2,9 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
-  # 修改設定後立即執行一次測試
-  push:
-    paths:
-      - ".github/workflows/main.yml"
-  # 僅限 11/29 台灣時間 22:00–23:55，每 5 分鐘通知一次（GitHub 使用 UTC）
+  # 每天台灣時間中午 12 點至晚上 10 點，每兩小時通知一次（GitHub 排程使用 UTC）
   schedule:
-    - cron: "*/5 14-15 29 11 *"
+    - cron: "0 4,6,8,10,12,14 * * *"
 
 permissions:
   contents: read
