@@ -2,9 +2,9 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
-  # 每小時整點執行一次（GitHub 排程使用 UTC 時間）
+  # 每小時第 5 分鐘執行一次（GitHub 排程使用 UTC 時間）
   schedule:
-    - cron: "0 * * * *"
+    - cron: "5 * * * *"
 
 permissions:
   contents: read
