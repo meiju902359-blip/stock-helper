@@ -2,9 +2,9 @@ name: My Stock Helper
 
 on:
   workflow_dispatch:
-  # 每天台灣時間中午 12 點至晚上 10 點，每兩小時通知一次（GitHub 排程使用 UTC）
+  # 每小時整點執行一次（GitHub 排程使用 UTC 時間）
   schedule:
-    - cron: "0 4,6,8,10,12,14 * * *"
+    - cron: "0 * * * *"
 
 permissions:
   contents: read
@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
