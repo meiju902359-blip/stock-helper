@@ -55,6 +55,12 @@ def get_school_closure_status():
     response.raise_for_status()
 
     soup = BeautifulSoup(response.text, "html.parser")
+    page_text = soup.get_text(" ", strip=True)
+
+    # 官方頁面在沒有任何縣市停班停課時，會直接顯示這句全站公告，
+    # 不一定會列出各縣市表格；先判斷這種情況，避免誤報「無法確認」。
+    if "無停班停課訊息" in page_text:
+        return "目前官方公告：無停班停課訊息。"
 
     for row in soup.find_all("tr"):
         cells = [
