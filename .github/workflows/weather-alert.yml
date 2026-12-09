@@ -1,0 +1,35 @@
+name: Banqiao Weather and School Closure Alert
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions 使用 UTC；22:30 UTC = 台灣時間隔日 06:30
+    - cron: "30 22 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  daily-alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Send Banqiao weather and school closure alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python weather_notify.py
